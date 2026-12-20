@@ -7,9 +7,13 @@ Site statique (HTML, CSS, JavaScript sans framework), publié par GitHub Pages d
 ## Ce qui existe
 
 - `index.html` : accueil et les trois grands thèmes.
-- `proprete/lavage-des-mains.html` : le jeu « Chasse les microbes » (savon, frottage au doigt, à la souris ou au clavier, 20 secondes, rinçage).
-- `cahier/roue-des-gestes.html` : planche A4 à imprimer, une roue à deux disques pour les 6 gestes du lavage des mains.
-- `assets/css/corps.css` : la charte commune (couleurs par thème, police arrondie, boutons, cartes).
+- `proprete/` : le thème Propreté.
+  - `lavage-des-mains.html` : « Chasse les microbes » (savon, frottage au doigt, à la souris ou au clavier, 20 secondes, rinçage).
+  - `dents.html` : « Brosse ces dents » (dentifrice, plaque à enlever dent par dent, bonbon qui la fait revenir, 2 minutes accélérées, crachat).
+- `cahier/` : les planches à imprimer (A4).
+  - `roue-des-gestes.html` : roue à deux disques et attache parisienne, les 6 gestes du lavage des mains.
+  - `bouche-a-volets.html` : deux pages, une bouche et huit dents-volets à coller, qui cachent huit secrets sur les dents.
+- `assets/css/corps.css` : la charte commune ; `assets/js/` : un script par jeu.
 
 ## Direction visuelle
 
@@ -24,4 +28,4 @@ Dans GitHub : **Settings → Pages → Deploy from a branch → `main` / root**.
 
 ## Idées suivantes
 
-Propreté : les dents (la plaque qui s'accroche), le bain, éternuer dans son coude. Corps humain : le trajet d'une bouchée, le cœur qui pompe, le squelette à assembler. La vie : de la graine à la plante, la cellule vue de près. Cahier : un squelette articulé avec attaches parisiennes, une bouche à volets pour les dents.
+Propreté : le bain et la douche, éternuer dans son coude. Corps humain : le trajet d'une bouchée, le cœur qui pompe, le squelette à assembler. La vie : de la graine à la plante, la cellule vue de près. Cahier : un squelette articulé avec attaches parisiennes.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La bouche à volets · cahier à découper · Mimi curieux</title>
+<meta name="description" content="Planche à imprimer : une bouche dont les dents se soulèvent comme des volets pour découvrir huit secrets sur les dents. Pour les 6-10 ans.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="../assets/css/corps.css">
+<style>
+.consignes { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-bottom: 24px; }
+.consignes ol { margin: 0; padding-left: 1.3em; }
+.feuille { background: #fff; width: min(100%, 21cm); margin: 0 auto 40px; padding: 1cm; box-shadow: var(--ombre); border-radius: 6px; }
+.feuille h2 { font-size: 1.35rem; text-align: center; margin: 0 0 .1cm; }
+.feuille .sous { text-align: center; color: var(--encre-douce); font-size: .95rem; margin: 0 auto .3cm; }
+.planche { width: 19cm; max-width: 100%; height: auto; margin: 0 auto; display: block; }
+.decoupe { fill: none; stroke: #1d2340; stroke-width: .35; stroke-dasharray: 2 1.6; }
+.pli { stroke: #14a8c4; stroke-width: .4; stroke-dasharray: .8 .8; }
+.t { font-family: var(--police); font-weight: 900; fill: #1d2340; }
+.s { font-family: var(--police); font-weight: 700; fill: #4a5070; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .page > :not(.feuille), .entete, .pied { display: none !important; }
+  .page { width: auto; }
+  .feuille { box-shadow: none; border-radius: 0; margin: 0; width: 21cm; height: 29.7cm; padding: 1cm; break-after: page; }
+}
+@media (max-width: 760px) { .consignes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="entete"><a class="logo" href="../"><span class="logo-rond" aria-hidden="true">m</span>Mimi curieux</a><a class="retour" href="../proprete/dents.html">← Le jeu des dents</a></header>
+  <section class="consignes carte">
+    <div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">La bouche à volets</h1>
+      <ol>
+        <li>Imprime les deux pages (format A4). Colorie les lèvres et les dents.</li>
+        <li>Avec un adulte, découpe les 8 dents de la page 2 en suivant les pointillés.</li>
+        <li>Mets de la colle <strong>seulement sur la languette</strong> de chaque dent.</li>
+        <li>Colle chaque dent sur la case qui porte le même numéro, page 1.</li>
+        <li>Soulève les dents comme des volets&nbsp;: un secret se cache dessous&nbsp;!</li>
+      </ol>
+    </div>
+    <button class="bouton" type="button" onclick="window.print()">Imprimer les 2 pages</button>
+  </section>
+
+  <div class="feuille">
+    <h2>Page 1 · La bouche et ses secrets</h2>
+    <p class="sous">Les dents de la page 2 viennent se coller sur les cases numérotées.</p>
+    <svg class="planche" id="fond" viewBox="0 0 190 240" role="img" aria-label="Une grande bouche ouverte avec huit cases numérotées, chacune cachant un secret sur les dents"></svg>
+  </div>
+
+  <div class="feuille">
+    <h2>Page 2 · Les dents à découper</h2>
+    <p class="sous">Découpe sur les pointillés noirs. La colle va seulement sur la languette bleue.</p>
+    <svg class="planche" id="volets" viewBox="0 0 190 240" role="img" aria-label="Huit dents numérotées à découper, chacune avec une languette à coller"></svg>
+  </div>
+
+  <footer class="pied">Astuce : colle la page 1 sur un carton fin, la bouche tiendra mieux. Pas de colle sous les dents, sinon les volets ne s’ouvrent plus&nbsp;!</footer>
+</div>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(svg, n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
+  /* Huit secrets, vrais et simples. Les 4 premiers en haut, les 4 suivants en bas. */
+  var secrets = [
+    ['Incisive', 'Je coupe la', 'pomme et le pain.'],
+    ['Canine', 'Pointue, je', 'déchire.'],
+    ['Molaire', 'Large, j’écrase', 'et je mâche.'],
+    ['2 minutes', 'C’est le temps', 'd’un brossage.'],
+    ['Matin et soir', 'Je me brosse', '2 fois par jour.'],
+    ['Le sucre', 'Il nourrit les', 'bactéries.'],
+    ['Vers 6 ans', 'Les dents de lait', 'commencent à tomber.'],
+    ['Le dentifrice', 'Pour un enfant :', 'un petit pois.']
+  ];
+  var W = 36, H = 44, GAP = 6, X0 = (190 - (4 * W + 3 * GAP)) / 2;
+  var cases = [];
+  for (var i = 0; i < 8; i++) {
+    var haut = i < 4, col = i % 4;
+    cases.push({ x: X0 + col * (W + GAP), y: haut ? 62 : 136, haut: haut });
+  }
+
+  /* Page 1 : lèvres, intérieur, cases avec secrets */
+  var f = document.getElementById('fond');
+  el(f, 'path', { d: 'M2 82 Q2 34 46 34 H144 Q188 34 188 82 V158 Q188 206 144 206 H46 Q2 206 2 158 Z', fill: '#ffd3cd', stroke: '#f2675a', 'stroke-width': 3 });
+  el(f, 'path', { d: 'M9 84 Q9 44 46 44 H144 Q181 44 181 84 V156 Q181 196 144 196 H46 Q9 196 9 156 Z', fill: '#fff3f1' });
+  el(f, 'path', { d: 'M20 54 Q95 46 170 54', fill: 'none', stroke: '#f59aa8', 'stroke-width': 5, 'stroke-linecap': 'round' });
+  el(f, 'path', { d: 'M20 186 Q95 194 170 186', fill: 'none', stroke: '#f59aa8', 'stroke-width': 5, 'stroke-linecap': 'round' });
+  el(f, 'ellipse', { cx: 95, cy: 121, rx: 30, ry: 6, fill: '#f8b4bf' });
+  cases.forEach(function (c, i) {
+    el(f, 'rect', { x: c.x, y: c.y, width: W, height: H, rx: 6, fill: '#ffffff', stroke: '#c9cdd5', 'stroke-width': .5 });
+    el(f, 'circle', { cx: c.x + W / 2, cy: c.y + 7, r: 4.2, fill: '#14a8c4' });
+    el(f, 'text', { x: c.x + W / 2, y: c.y + 8.6, 'text-anchor': 'middle', 'class': 't', 'font-size': 4.6, fill: '#fff', style: 'fill:#fff' }, String(i + 1));
+    el(f, 'text', { x: c.x + W / 2, y: c.y + 20, 'text-anchor': 'middle', 'class': 't', 'font-size': 4.2 }, secrets[i][0]);
+    el(f, 'text', { x: c.x + W / 2, y: c.y + 28, 'text-anchor': 'middle', 'class': 's', 'font-size': 3.3 }, secrets[i][1]);
+    el(f, 'text', { x: c.x + W / 2, y: c.y + 33, 'text-anchor': 'middle', 'class': 's', 'font-size': 3.3 }, secrets[i][2]);
+    /* Bande où se colle la languette : côté gencive */
+    el(f, 'rect', { x: c.x, y: c.haut ? c.y - 6 : c.y + H, width: W, height: 6, fill: '#dff3f8' });
+  });
+  el(f, 'text', { x: 95, y: 228, 'text-anchor': 'middle', 'class': 's', 'font-size': 3.4 }, 'Les bandes bleues reçoivent les languettes de la page 2.');
+
+  /* Page 2 : 8 dents-volets, numérotées, languette côté gencive */
+  var v = document.getElementById('volets');
+  var VW = 36, VH = 44, TAB = 6, gx = 14, gy = 14, cols = 4;
+  var x0 = (190 - (cols * VW + (cols - 1) * gx)) / 2;
+  for (var j = 0; j < 8; j++) {
+    var hautV = j < 4, r = Math.floor(j / cols), cc = j % cols;
+    var x = x0 + cc * (VW + gx), y = 20 + r * (VH + TAB + gy + 40);
+    var ty = hautV ? y : y + VH, dy = hautV ? y + TAB : y;
+    /* languette (bleue) + dent (blanche) */
+    el(v, 'rect', { x: x, y: ty, width: VW, height: TAB, fill: '#dff3f8' });
+    el(v, 'text', { x: x + VW / 2, y: ty + 4.2, 'text-anchor': 'middle', 'class': 's', 'font-size': 3 }, 'colle ici');
+    el(v, 'path', { d: 'M' + x + ' ' + dy + ' h' + VW + ' v' + (VH - 10) + ' q0 10 -10 10 h' + (-(VW - 20)) + ' q-10 0 -10 -10 Z', fill: '#ffffff', stroke: '#c9cdd5', 'stroke-width': .5, transform: hautV ? '' : 'rotate(180 ' + (x + VW / 2) + ' ' + (dy + VH / 2) + ')' });
+    /* visage souriant à colorier */
+    var cx = x + VW / 2, cy = dy + VH / 2;
+    el(v, 'circle', { cx: cx - 5, cy: cy - 3, r: 1.6, fill: '#1d2340' });
+    el(v, 'circle', { cx: cx + 5, cy: cy - 3, r: 1.6, fill: '#1d2340' });
+    el(v, 'path', { d: 'M' + (cx - 5) + ' ' + (cy + 4) + ' q5 4 10 0', fill: 'none', stroke: '#1d2340', 'stroke-width': .9, 'stroke-linecap': 'round' });
+    el(v, 'text', { x: cx, y: hautV ? dy + VH - 4 : dy + 8, 'text-anchor': 'middle', 'class': 't', 'font-size': 5 }, String(j + 1));
+    /* contour de découpe (languette + dent), pli entre les deux */
+    var top = hautV ? ty : dy, total = VH + TAB;
+    el(v, 'rect', { x: x - .8, y: top - .8, width: VW + 1.6, height: total + 1.6, rx: 3, 'class': 'decoupe' });
+    var yPli = hautV ? ty + TAB : dy + VH;
+    el(v, 'line', { x1: x, y1: yPli, x2: x + VW, y2: yPli, 'class': 'pli' });
+  }
+  el(v, 'text', { x: 95, y: 232, 'text-anchor': 'middle', 'class': 's', 'font-size': 3.4 }, 'Pointillés noirs : je découpe · tirets bleus : je plie la languette.');
+})();
+</script>
+</body>
+</html>

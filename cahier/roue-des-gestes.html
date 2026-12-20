@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La roue des bons gestes · cahier à découper · Mimi curieux</title>
+<meta name="description" content="Planche à imprimer : une roue à découper et à faire tourner pour apprendre les 6 gestes du lavage des mains.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="../assets/css/corps.css">
+<style>
+.consignes { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-bottom: 24px; }
+.consignes ol { margin: 0; padding-left: 1.3em; }
+.feuille { background: #fff; width: min(100%, 21cm); margin: 0 auto 40px; padding: 1cm; box-shadow: var(--ombre); border-radius: 6px; }
+.feuille h2 { font-size: 1.4rem; text-align: center; margin: 0 0 .2cm; }
+.disque { width: 13cm; max-width: 100%; margin: 0 auto .5cm; display: block; }
+.decoupe { fill: none; stroke: #1d2340; stroke-width: 1.2; stroke-dasharray: 6 5; }
+.secteur-texte { font: 900 13px var(--police); fill: #1d2340; }
+.petit { font: 800 9px var(--police); fill: #4a5070; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .page > :not(.feuille), .entete, .pied { display: none !important; }
+  .page { width: auto; }
+  .feuille { box-shadow: none; border-radius: 0; margin: 0; width: 21cm; height: 29.7cm; padding: 1.2cm 1cm; break-after: page; }
+}
+@media (max-width: 760px) { .consignes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="entete"><a class="logo" href="../"><span class="logo-rond" aria-hidden="true">m</span>Mimi curieux</a><a class="retour" href="../proprete/lavage-des-mains.html">← Le jeu des mains</a></header>
+  <section class="consignes carte">
+    <div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">La roue des bons gestes</h1>
+      <ol>
+        <li>Imprime la page (format A4) et colorie les dessins.</li>
+        <li>Avec un adulte, découpe les deux disques en suivant les pointillés.</li>
+        <li>Découpe aussi la fenêtre grise du disque du dessus.</li>
+        <li>Pose le disque «&nbsp;fenêtre&nbsp;» sur le disque «&nbsp;gestes&nbsp;» et attache-les au centre avec une attache parisienne.</li>
+        <li>Fais tourner&nbsp;: la fenêtre montre les 6 gestes, dans l’ordre.</li>
+      </ol>
+    </div>
+    <button class="bouton" type="button" onclick="window.print()">Imprimer la planche</button>
+  </section>
+
+  <div class="feuille">
+    <h2>Disque du dessous : les 6 gestes</h2>
+    <svg class="disque" id="gestes" viewBox="-160 -160 320 320" role="img" aria-label="Disque en six parts : paume contre paume, dos des mains, entre les doigts, pouces, bout des doigts et ongles, poignets"></svg>
+    <h2>Disque du dessus : la fenêtre</h2>
+    <svg class="disque" viewBox="-160 -160 320 320" role="img" aria-label="Disque avec une fenêtre à découper et le titre Je me lave les mains">
+      <circle r="150" fill="#eefaff" stroke="#14a8c4" stroke-width="4"/>
+      <path d="M0 0 L0 -142 A142 142 0 0 1 122.98 -71 Z" fill="#d6dbe6"/>
+      <path class="decoupe" d="M0 -18 L0 -142 A142 142 0 0 1 122.98 -71 L15.6 -9 Z"/>
+      <text class="petit" x="44" y="-74" text-anchor="middle">à découper</text>
+      <circle r="150" class="decoupe"/>
+      <circle r="5" fill="#1d2340"/>
+      <text class="secteur-texte" x="-20" y="44" text-anchor="middle" style="font-size:20px">Je me lave</text>
+      <text class="secteur-texte" x="-20" y="68" text-anchor="middle" style="font-size:20px">les mains</text>
+      <path d="M-110 20 a110 110 0 0 1 20 -70" fill="none" stroke="#14a8c4" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-92 -54 l4 -16 -14 9" fill="#14a8c4"/>
+      <text class="petit" x="-20" y="96" text-anchor="middle">Tourne la roue →</text>
+    </svg>
+  </div>
+  <footer class="pied">Attache parisienne : petite agrafe à deux pattes, en papeterie. Sinon, une punaise et un bouchon font l’affaire (avec un adulte).</footer>
+</div>
+<script>
+/* Le disque des gestes : 6 parts égales, un numéro, un dessin simple et deux lignes de texte par part. */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', s = document.getElementById('gestes');
+  var gestes = [['Paume', 'contre paume'], ['Le dos', 'des mains'], ['Entre', 'les doigts'], ['Les', 'pouces'], ['Bouts des doigts', 'et ongles'], ['Les', 'poignets']];
+  var couleurs = ['#14a8c4', '#5bb85d', '#ffc93c', '#f2675a', '#8e5bd9', '#ff9f43'];
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); s.appendChild(e); return e; }
+  var R = 150;
+  gestes.forEach(function (g, i) {
+    var a0 = (i * 60 - 90) * Math.PI / 180, a1 = ((i + 1) * 60 - 90) * Math.PI / 180, am = (a0 + a1) / 2;
+    el('path', { d: 'M0 0 L' + R * Math.cos(a0) + ' ' + R * Math.sin(a0) + ' A' + R + ' ' + R + ' 0 0 1 ' + R * Math.cos(a1) + ' ' + R * Math.sin(a1) + ' Z', fill: couleurs[i], opacity: .22, stroke: '#1d2340', 'stroke-width': 1 });
+    var cx = 100 * Math.cos(am), cy = 100 * Math.sin(am);
+    var t = el('g', { transform: 'translate(' + cx + ' ' + cy + ') rotate(' + (i * 60 + 30) + ')' });
+    function sub(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); t.appendChild(e); return e; }
+    sub('circle', { cx: 0, cy: -22, r: 13, fill: couleurs[i] });
+    sub('text', { x: 0, y: -17, 'text-anchor': 'middle', 'class': 'secteur-texte', fill: '#fff', style: 'fill:#fff' }).textContent = i + 1;
+    sub('text', { x: 0, y: 6, 'text-anchor': 'middle', 'class': 'secteur-texte' }).textContent = g[0];
+    sub('text', { x: 0, y: 22, 'text-anchor': 'middle', 'class': 'secteur-texte' }).textContent = g[1];
+  });
+  el('circle', { r: R, 'class': 'decoupe' });
+  el('circle', { r: 5, fill: '#1d2340' });
+})();
+</script>
+</body>
+</html>

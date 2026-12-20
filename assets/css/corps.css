@@ -1,0 +1,58 @@
+/* Mimi curieux — charte commune.
+   Direction : « vif + curieux + schéma vivant » pour le site, « papier découpé » pour le cahier.
+   Fond clair, couleurs saturées en 60/30/10, formes rondes, texte très lisible (6-10 ans). */
+:root {
+  --papier: #fff8ec;
+  --papier-2: #ffffff;
+  --encre: #1d2340;
+  --encre-douce: #4a5070;
+  --ligne: #e9dcc6;
+
+  /* Une couleur par grand thème */
+  --proprete: #14a8c4;   --proprete-fonce: #0b6f83;
+  --corps: #f2675a;      --corps-fonce: #b23a2f;
+  --biologie: #5bb85d;   --biologie-fonce: #2f7d33;
+  --soleil: #ffc93c;     /* accent : étoiles, réussites */
+  --microbe: #8e5bd9;
+
+  --rayon: 22px;
+  --ombre: 0 6px 0 rgba(29, 35, 64, .12), 0 14px 30px rgba(29, 35, 64, .10);
+  --ease: cubic-bezier(.2, .9, .3, 1.2);
+  --police: "Nunito", "Baloo 2", ui-rounded, "Segoe UI Rounded", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 600 1.15rem/1.55 var(--police); }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--soleil); outline-offset: 3px; border-radius: 10px; }
+::selection { background: var(--soleil); color: var(--encre); }
+
+.page { width: min(1100px, 100% - 32px); margin-inline: auto; }
+.entete { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; text-decoration: none; letter-spacing: -.01em; }
+.logo-rond { width: 38px; height: 38px; border-radius: 50%; background: var(--corps); display: grid; place-items: center; color: #fff; font-size: 1.2rem; box-shadow: var(--ombre); }
+.retour { font-weight: 800; text-decoration: none; padding: 10px 16px; border-radius: 999px; background: var(--papier-2); box-shadow: var(--ombre); }
+
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .4em; font-weight: 900; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+p { margin: 0 0 1em; max-width: 60ch; }
+.chapeau { font-size: clamp(1.2rem, 2.4vw, 1.45rem); color: var(--encre-douce); }
+
+.bouton { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border: 0; border-radius: 999px;
+  background: var(--encre); color: #fff; font: 900 1.15rem var(--police); cursor: pointer; text-decoration: none;
+  box-shadow: 0 5px 0 rgba(0,0,0,.25); transition: transform .15s var(--ease), box-shadow .15s; }
+.bouton:hover { transform: translateY(-2px); }
+.bouton:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.bouton[disabled] { opacity: .45; cursor: default; transform: none; }
+
+.carte { background: var(--papier-2); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 24px; }
+.etiquette { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: .9rem; color: #fff; }
+
+/* Pied de page commun */
+.pied { margin: 64px 0 32px; color: var(--encre-douce); font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
